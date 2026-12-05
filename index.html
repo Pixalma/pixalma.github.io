@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FondoVivo — Fondos de pantalla animados para Windows</title>
+<meta name="description" content="Pon cualquier imagen o video como fondo de pantalla en Windows. Biblioteca ilimitada, varios monitores y rotación automática. Gratis.">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #0b0d13; --panel: #141823; --line: #242a39; --text: #eceef4; --dim: #969db0;
+    --a1: #7c5cff; --a2: #ff4fa3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Fondo con brillo */
+  .glow { position: absolute; inset: 0 0 auto 0; height: 900px; pointer-events: none; overflow: hidden; z-index: -1; }
+  .glow::before, .glow::after { content: ""; position: absolute; width: 700px; height: 700px; border-radius: 50%; filter: blur(140px); opacity: .35; }
+  .glow::before { background: var(--a1); left: -200px; top: -250px; }
+  .glow::after { background: var(--a2); right: -250px; top: 50px; opacity: .22; }
+
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; }
+  .brand img { width: 30px; height: 30px; }
+  nav .links a { color: var(--dim); text-decoration: none; margin-left: 26px; font-size: 15px; }
+  nav .links a:hover { color: var(--text); }
+
+  .hero { text-align: center; padding: 70px 0 40px; }
+  .pill { display: inline-block; font-size: 13px; color: var(--dim); border: 1px solid var(--line); background: #ffffff08; padding: 5px 14px; border-radius: 20px; margin-bottom: 22px; }
+  h1 { font-size: clamp(38px, 6vw, 66px); line-height: 1.05; margin: 0 0 20px; letter-spacing: -0.02em; }
+  h1 span { background: linear-gradient(120deg, var(--a1), var(--a2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 19px; color: var(--dim); max-width: 640px; margin: 0 auto 34px; }
+  .cta { display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 14px; font-size: 18px; font-weight: 700; color: #fff; text-decoration: none;
+         background: linear-gradient(135deg, var(--a1), var(--a2)); box-shadow: 0 12px 40px #7c5cff55; transition: transform .15s, box-shadow .15s; }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 16px 50px #7c5cff77; }
+  .cta svg { width: 22px; height: 22px; }
+  .meta { margin-top: 14px; font-size: 14px; color: var(--dim); }
+
+  .shot { margin: 56px auto 0; max-width: 1000px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 90px #000a, 0 0 0 1px #ffffff08; }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  section { padding: 90px 0 10px; }
+  h2 { font-size: 34px; margin: 0 0 10px; text-align: center; letter-spacing: -0.01em; }
+  .sub { text-align: center; color: var(--dim); margin: 0 auto 44px; max-width: 600px; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .f { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .f .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: linear-gradient(135deg, #7c5cff33, #ff4fa333); margin-bottom: 14px; }
+  .f h3 { margin: 0 0 6px; font-size: 18px; }
+  .f p { margin: 0; color: var(--dim); font-size: 15px; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; counter-reset: s; }
+  .step { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px 24px 24px; }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; top: -16px; left: 22px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700;
+                  background: linear-gradient(135deg, var(--a1), var(--a2)); }
+  .step h3 { margin: 6px 0 6px; font-size: 17px; }
+  .step p { margin: 0; color: var(--dim); font-size: 15px; }
+
+  .notice { margin-top: 22px; background: #ffc94f12; border: 1px solid #ffc94f44; border-radius: 14px; padding: 18px 22px; color: #f3dca0; font-size: 15px; }
+  .notice b { color: #ffe3a1; }
+
+  .faq { max-width: 780px; margin: 0 auto; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; padding: 0 20px; }
+  summary { cursor: pointer; padding: 16px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+  summary::after { content: "+"; color: var(--dim); font-size: 20px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0 0 16px; color: var(--dim); }
+
+  .final { text-align: center; padding: 100px 0 80px; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--dim); font-size: 14px; text-align: center; }
+
+  @media (max-width: 640px) { nav .links { display: none; } .hero { padding-top: 40px; } }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><img src="icon.png" alt="">FondoVivo</a>
+    <div class="links">
+      <a href="#funciones">Funciones</a>
+      <a href="#instalar">Instalación</a>
+      <a href="#preguntas">Preguntas</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="pill">Gratis · Windows 10 y 11</div>
+    <h1>Tus imágenes y videos,<br><span>vivos en tu escritorio</span></h1>
+    <p class="lead">FondoVivo convierte cualquier imagen o video en tu fondo de pantalla. Sin catálogos limitados: carga tantos como quieras, organízalos y deja que cambien solos.</p>
+    <a class="cta download" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+      Descargar para Windows
+    </a>
+    <div class="meta">Versión <span class="ver">1.0.0</span> · Instalador de 84 MB · 64 bits</div>
+
+    <div class="shot"><img src="captura.png" alt="Ventana de FondoVivo mostrando la biblioteca de fondos"></div>
+  </header>
+
+  <section id="funciones">
+    <h2>Todo lo que necesitas en un fondo</h2>
+    <p class="sub">Pensado para quien tiene cientos de fondos y quiere usarlos todos.</p>
+    <div class="features">
+      <div class="f"><div class="ic">∞</div><h3>Biblioteca sin límites</h3><p>Añade archivos sueltos o carpetas enteras con todas sus subcarpetas. También puedes arrastrarlos a la ventana.</p></div>
+      <div class="f"><div class="ic">🎬</div><h3>Videos e imágenes</h3><p>MP4, WEBM, MKV, MOV, JPG, PNG, GIF, WEBP, AVIF y más. Los videos se reproducen en bucle detrás de tus iconos.</p></div>
+      <div class="f"><div class="ic">🖥️</div><h3>Varios monitores</h3><p>El mismo fondo en todas las pantallas o uno distinto en cada monitor.</p></div>
+      <div class="f"><div class="ic">🔁</div><h3>Rotación automática</h3><p>Cambia de fondo cada X minutos, en orden o al azar, desde toda tu biblioteca, solo favoritos, solo imágenes o solo videos.</p></div>
+      <div class="f"><div class="ic">★</div><h3>Organiza y encuentra</h3><p>Miniaturas automáticas, vista previa al pasar el ratón, buscador, favoritos y orden por nombre, fecha o tamaño.</p></div>
+      <div class="f"><div class="ic">🌙</div><h3>Discreto</h3><p>Vive en la bandeja del sistema. Pausa los videos, silencia o cambia de fondo con un clic. Puede iniciarse con Windows.</p></div>
+    </div>
+  </section>
+
+  <section id="instalar">
+    <h2>Instálalo en un minuto</h2>
+    <p class="sub">No necesitas instalar nada más.</p>
+    <div class="steps">
+      <div class="step"><h3>Descarga</h3><p>Pulsa “Descargar para Windows” y guarda <b class="file">FondoVivo-Setup.exe</b>.</p></div>
+      <div class="step"><h3>Instala</h3><p>Abre el archivo, elige la carpeta y termina el asistente. Se crea un acceso directo en el escritorio.</p></div>
+      <div class="step"><h3>Añade tus fondos</h3><p>Pulsa “Añadir carpeta”, elige dónde guardas tus imágenes y videos, y haz doble clic en el que quieras.</p></div>
+    </div>
+    <div class="notice">
+      <b>¿Aparece “Windows protegió su PC”?</b> Es normal en programas nuevos que aún no tienen firma digital de pago.
+      Haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>.
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="faq">
+      <details><summary>¿Es gratis?</summary><p>Sí, completamente gratis y sin anuncios.</p></details>
+      <details><summary>¿Gasta mucha batería o rendimiento?</summary><p>Las imágenes casi no consumen nada. Los videos usan la aceleración por hardware de tu tarjeta gráfica; si juegas o usas programas pesados puedes pausarlos desde el icono de la bandeja.</p></details>
+      <details><summary>¿Mis archivos se copian o se suben a internet?</summary><p>No. FondoVivo solo guarda la ruta de tus archivos en tu propio PC. Nada sale de tu equipo.</p></details>
+      <details><summary>¿Cómo vuelvo a mi fondo normal?</summary><p>Haz clic derecho en el icono de FondoVivo junto al reloj y elige “Salir” o “Quitar fondo animado”. Tu fondo de Windows vuelve automáticamente.</p></details>
+      <details><summary>¿Cómo lo desinstalo?</summary><p>Desde Configuración → Aplicaciones → Aplicaciones instaladas → FondoVivo → Desinstalar.</p></details>
+      <details><summary>No veo el video en el escritorio</summary><p>Si reiniciaste el Explorador de Windows, abre FondoVivo y pulsa “Reaplicar fondo” en Ajustes o en el menú de la bandeja.</p></details>
+    </div>
+  </section>
+
+  <div class="final">
+    <h2>Dale vida a tu escritorio</h2>
+    <p class="sub">Descárgalo gratis y empieza a usar todos tus fondos.</p>
+    <a class="cta download" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+      Descargar para Windows
+    </a>
+  </div>
+</div>
+
+<footer>FondoVivo · Hecho para Windows 10 y 11</footer>
+
+<script>
+  // Enlace de descarga. En GitHub Pages (usuario.github.io/repositorio) apunta solo
+  // al instalador de la última versión publicada en "Releases" del mismo repositorio.
+  // Si alojas la página en otro sitio, escribe aquí el enlace directo al .exe.
+  let DOWNLOAD_URL = 'FondoVivo-Setup.exe';
+  const gh = location.hostname.match(/^([^.]+)\.github\.io$/i);
+  if (gh) {
+    const repo = location.pathname.split('/').filter(Boolean)[0] || (gh[1] + '.github.io');
+    DOWNLOAD_URL = `https://github.com/${gh[1]}/${repo}/releases/latest/download/FondoVivo-Setup.exe`;
+  }
+  document.querySelectorAll('a.download').forEach(a => { a.href = DOWNLOAD_URL; });
+</script>
+</body>
+</html>
