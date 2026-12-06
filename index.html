@@ -73,6 +73,17 @@
   .final { text-align: center; padding: 100px 0 80px; }
   footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--dim); font-size: 14px; text-align: center; }
 
+  .cats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -20px 0 28px; }
+  .cats button { background: var(--panel); border: 1px solid var(--line); color: var(--dim); padding: 7px 16px; border-radius: 20px; font: inherit; font-size: 14px; cursor: pointer; }
+  .cats button.on, .cats button:hover { color: var(--text); border-color: #7c5cff88; background: #7c5cff22; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .g { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; transition: transform .15s, border-color .15s; }
+  .g:hover { transform: translateY(-3px); border-color: #7c5cff66; }
+  .g img { display: block; width: 100%; aspect-ratio: 32 / 9; object-fit: cover; }
+  .g div { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 15px; font-weight: 600; }
+  .g span { font-size: 11px; font-weight: 700; color: #ffd36b; background: #ffc94f22; padding: 2px 8px; border-radius: 6px; text-transform: uppercase; }
+  .g.hide { display: none; }
+
   @media (max-width: 640px) { nav .links { display: none; } .hero { padding-top: 40px; } }
 </style>
 </head>
@@ -83,6 +94,7 @@
   <nav>
     <a class="brand" href="#"><img src="icon.png" alt="">FondoVivo</a>
     <div class="links">
+      <a href="#fondos">Fondos incluidos</a>
       <a href="#funciones">Funciones</a>
       <a href="#instalar">Instalación</a>
       <a href="#preguntas">Preguntas</a>
@@ -90,17 +102,24 @@
   </nav>
 
   <header class="hero">
-    <div class="pill">Gratis · Windows 10 y 11</div>
+    <div class="pill">Gratis · Windows 10 y 11 · 18 fondos animados incluidos</div>
     <h1>Tus imágenes y videos,<br><span>vivos en tu escritorio</span></h1>
-    <p class="lead">FondoVivo convierte cualquier imagen o video en tu fondo de pantalla. Sin catálogos limitados: carga tantos como quieras, organízalos y deja que cambien solos.</p>
+    <p class="lead">FondoVivo trae 18 fondos animados listos para usar (¡algunos cruzan de un monitor al otro!) y convierte cualquier imagen o video tuyo en fondo de pantalla. Sin límites.</p>
     <a class="cta download" href="#">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
       Descargar para Windows
     </a>
-    <div class="meta">Versión <span class="ver">1.0.0</span> · Instalador de 84 MB · 64 bits</div>
+    <div class="meta">Versión <span class="ver">1.4.0</span> · Instalador de 87 MB · 64 bits</div>
 
     <div class="shot"><img src="captura.png" alt="Ventana de FondoVivo mostrando la biblioteca de fondos"></div>
   </header>
+
+  <section id="fondos">
+    <h2>18 fondos animados incluidos</h2>
+    <p class="sub">Vienen dentro del instalador, funcionan sin internet y nunca se borran. Se ven perfectos en uno o en dos monitores.</p>
+    <div class="cats" id="cats"></div>
+    <div class="gallery" id="gallery"></div>
+  </section>
 
   <section id="funciones">
     <h2>Todo lo que necesitas en un fondo</h2>
@@ -121,7 +140,7 @@
     <div class="steps">
       <div class="step"><h3>Descarga</h3><p>Pulsa “Descargar para Windows” y guarda <b class="file">FondoVivo-Setup.exe</b>.</p></div>
       <div class="step"><h3>Instala</h3><p>Abre el archivo, elige la carpeta y termina el asistente. Se crea un acceso directo en el escritorio.</p></div>
-      <div class="step"><h3>Añade tus fondos</h3><p>Pulsa “Añadir carpeta”, elige dónde guardas tus imágenes y videos, y haz doble clic en el que quieras.</p></div>
+      <div class="step"><h3>Elige tu fondo</h3><p>Ya tienes 18 fondos animados listos. Haz doble clic en uno, o pulsa “Añadir carpeta” para sumar tus propias imágenes y videos.</p></div>
     </div>
     <div class="notice">
       <b>¿Aparece “Windows protegió su PC”?</b> Es normal en programas nuevos que aún no tienen firma digital de pago.
@@ -165,6 +184,31 @@
     DOWNLOAD_URL = `https://github.com/${gh[1]}/${repo}/releases/latest/download/FondoVivo-Setup.exe`;
   }
   document.querySelectorAll('a.download').forEach(a => { a.href = DOWNLOAD_URL; });
+
+  // Galería de fondos incluidos
+  const FONDOS = [
+    ['Carros', 'Autopista Neón', 'autopista-neon'], ['Carros', 'Ciudad Lluviosa', 'ciudad-lluviosa'],
+    ['Carros', 'Drift Nocturno', 'drift-nocturno'], ['Carros', 'Gran Premio', 'gran-premio'],
+    ['Espacio', 'Viaje Hiperespacial', 'viaje-hiperespacial'], ['Espacio', 'Nebulosa y Planeta', 'nebulosa-y-planeta'],
+    ['Espacio', 'Lluvia de Meteoros', 'lluvia-de-meteoros'],
+    ['Naturaleza', 'Aurora Boreal', 'aurora-boreal'], ['Naturaleza', 'Bosque de Luciérnagas', 'bosque-de-luciernagas'],
+    ['Naturaleza', 'Océano Nocturno', 'oceano-nocturno'], ['Naturaleza', 'Nevada en la Montaña', 'nevada-en-la-montana'],
+    ['Naturaleza', 'Estanque Koi', 'estanque-koi'],
+    ['Ciudad', 'Tren Nocturno', 'tren-nocturno'], ['Ciudad', 'Código Digital', 'codigo-digital'],
+    ['Ciudad', 'Fuegos Artificiales', 'fuegos-artificiales'],
+    ['Abstracto', 'Ondas de Color', 'ondas-de-color'], ['Abstracto', 'Constelaciones', 'constelaciones'],
+    ['Abstracto', 'Retro Synthwave', 'retro-synthwave']
+  ];
+  const gal = document.getElementById('gallery'), cats = document.getElementById('cats');
+  gal.innerHTML = FONDOS.map(([c, n, f]) => `<div class="g" data-c="${c}"><img src="galeria/${f}.jpg" alt="${n}" loading="lazy"><div>${n}<span>${c}</span></div></div>`).join('');
+  ['Todos', ...new Set(FONDOS.map(f => f[0]))].forEach((c, i) => {
+    const b = document.createElement('button'); b.textContent = c; if (!i) b.className = 'on';
+    b.onclick = () => {
+      cats.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      gal.querySelectorAll('.g').forEach(g => g.classList.toggle('hide', c !== 'Todos' && g.dataset.c !== c));
+    };
+    cats.appendChild(b);
+  });
 </script>
 </body>
 </html>
