@@ -84,6 +84,14 @@
   .g div { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 15px; font-weight: 600; }
   .g span { font-size: 11px; font-weight: 700; color: #ffd36b; background: #ffc94f22; padding: 2px 8px; border-radius: 6px; text-transform: uppercase; }
   .g.hide { display: none; }
+  .hidden { display: none !important; }
+  .donar-box { display: flex; align-items: center; gap: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 30px 34px;
+               background-image: radial-gradient(circle at 0% 0%, #ff4d9d22, transparent 55%), radial-gradient(circle at 100% 100%, #22e0c222, transparent 55%); }
+  .donar-box img { width: 74px; flex: none; }
+  .donar-box h2 { text-align: left; font-size: 26px; margin: 0 0 6px; }
+  .donar-box p { margin: 0; color: var(--dim); }
+  .donar-box .cta { flex: none; padding: 13px 26px; font-size: 16px; }
+  @media (max-width: 720px) { .donar-box { flex-direction: column; text-align: center; } .donar-box h2 { text-align: center; } }
 
   @media (max-width: 640px) { nav .links { display: none; } .hero { padding-top: 40px; } }
 </style>
@@ -100,6 +108,7 @@
       <a href="#funciones">Funciones</a>
       <a href="#instalar">Instalación</a>
       <a href="#preguntas">Preguntas</a>
+      <a href="#apoyar" class="donate-nav hidden" style="color:#ff8fc0">♥ Apoyar</a>
     </div>
   </nav>
 
@@ -111,7 +120,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
       Descargar para Windows
     </a>
-    <div class="meta">Versión <span class="ver">1.5.0</span> · Instalador de 87 MB · 64 bits</div>
+    <div class="meta">Versión <span class="ver">1.5.1</span> · Instalador de 87 MB · 64 bits</div>
 
     <div class="shot"><img src="captura.png" alt="Ventana de Pixalma mostrando la biblioteca de fondos"></div>
   </header>
@@ -163,8 +172,19 @@
     </div>
   </section>
 
+  <section id="apoyar" class="donar hidden">
+    <div class="donar-box">
+      <img src="logo.svg" alt="">
+      <div>
+        <h2>Apoya a Pixalma</h2>
+        <p>Pixalma es gratis, sin anuncios, y está hecho en Latinoamérica. Si te gusta, puedes invitarnos un café: cada aporte ayuda a crear más fondos animados y nuevas funciones.</p>
+      </div>
+      <a class="cta donate-link" href="#" target="_blank" rel="noopener">♥ Donar</a>
+    </div>
+  </section>
+
   <div class="final">
-    <h2>Dale vida a tu escritorio</h2>
+    <h2>Dale alma a tu escritorio</h2>
     <p class="sub">Descárgalo gratis y empieza a usar todos tus fondos.</p>
     <a class="cta download" href="#">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
@@ -186,6 +206,13 @@
     DOWNLOAD_URL = `https://github.com/${gh[1]}/${repo}/releases/latest/download/Pixalma-Setup.exe`;
   }
   document.querySelectorAll('a.download').forEach(a => { a.href = DOWNLOAD_URL; });
+
+  // Enlace de donaciones (Ko-fi, PayPal…). Mientras esté vacío, la sección "Apoya a Pixalma" no se muestra.
+  const DONATE_URL = 'https://ko-fi.com/pixalma';
+  if (/^https:\/\//i.test(DONATE_URL)) {
+    document.querySelectorAll('.donar, .donate-nav').forEach(e => e.classList.remove('hidden'));
+    document.querySelectorAll('a.donate-link').forEach(a => { a.href = DONATE_URL; });
+  }
 
   // Píxeles de colores que flotan detrás de la portada: se juntan, brillan y se deshacen
   (() => {
